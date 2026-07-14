@@ -1,0 +1,39 @@
+<% layout("/layouts/boilerplate") %>
+
+<h3 class="mt-3">All Properties</h3>
+
+<div class="row row-cols-lg-3 row-cols-md-2 row-cols-sm-1 g-4">
+
+  <% for (let listing of allListings) { %>
+
+    <div class="col">
+      <a href="/listings/<%= listing._id %>" class="listing-link text-decoration-none text-dark">
+        
+        <div class="card col listing-card">
+
+          <!-- Safe Image Rendering -->
+          <img 
+            src="<%= listing.image?.url || 'https://images.pexels.com/photos/1133957/pexels-photo-1133957.jpeg' %>" 
+            class="card-img-top" 
+            alt="listing_image" 
+            style="height: 20rem; object-fit: cover;"
+          />
+
+          <div class="card-body">
+            <p class="card-text">
+              <b><%= listing.title || "Untitled Listing" %></b><br />
+
+              <!-- Safe Price Rendering -->
+              &#8377; <%= listing.price ? listing.price.toLocaleString("en-IN") : "0" %> / night
+
+            </p>
+          </div>
+
+        </div>
+
+      </a>
+    </div>
+
+  <% } %>
+
+</div>
